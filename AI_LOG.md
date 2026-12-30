@@ -39,3 +39,22 @@ PDF'teki arşiv kayıtlarının bir kısmı görev gibi yazılmıştır (A-102, 
 - **Kör nokta taraması:** her sensör tek tek aralık dışına çıkarıldı (örneğin sıcaklık -10 ile 1000 arası); denenen aralık dışı değerlerin tamamı anomali olarak işaretlendi.
 - **Hatalı giriş taraması:** `predict.py` boş, bozuk ve eksik sütunlu CSV; hatalı JSON; liste, mantıksal ve sonsuz değer; çok büyük sayılar ile denendi.
 - **Temiz kurulum:** proje boş bir sanal ortamda `requirements.txt` ile kurulup baştan çalıştırıldı.
+
+## Ek deney: 60 °C neden anomali?
+
+Claude, diğer sensörler sabitken (titreşim 0.8, basınç 3.5, devir 1400, akım 10, süre 12) yalnızca sıcaklığı değiştirdi. Eşik 0.0273.
+
+| Sıcaklık | Hata | Sonuç |
+|---|---|---|
+| 47 | 0.0280 | ANOMALİ |
+| 50 | 0.0024 | NORMAL |
+| 52 | 0.0196 | NORMAL |
+| 53 | 0.0421 | ANOMALİ |
+| 60 | 0.3976 | ANOMALİ |
+| 80 | 3.4950 | ANOMALİ |
+
+60 °C ödevdeki normal aralığın (35–65) içindedir, ama orta yükte çalışan bir makine için fazla sıcaktır. Aynı 60 °C, yüksek yükle birlikte verildiğinde (titreşim 1.0, basınç 4.4, devir 1650, akım 13, süre 20) sonuç NORMAL çıkar (hata 0.0095). Model tek tek sınırlara değil, sensörlerin birbiriyle uyumuna bakar.
+
+## Öğrencinin rolü
+
+Muharrem Ünal ödevi Claude'a verdi, GitHub reposunu açıp ilk yüklemeyi yaptı, repodaki düzenin eksik kaldığını belirtip düzeltilmesini istedi, Claude'a yalnızca bu repo için yazma izni verdi ve projenin son kez güçlendirilmesini istedi. Kod ve metin düzenlemelerini Claude yaptı.
