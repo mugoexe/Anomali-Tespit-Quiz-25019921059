@@ -1,6 +1,7 @@
 """Eğitim betiklerinin ortak parçaları: ön işleme, model ve hata ölçümü."""
 import os
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # hangi klasörden çalıştırılırsa çalışsın
 import keras
 import numpy as np
 import pandas as pd

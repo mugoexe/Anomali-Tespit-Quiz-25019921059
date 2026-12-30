@@ -4,8 +4,12 @@ Normal kayıtlar bağımsız rastgele sayılar DEĞİLDİR: gerçek bir makinede
 sensörler üç gizli etkene (yük, aşınma, çalışma süresi) bağlı olarak birlikte değişir.
 Autoencoder'ın öğrenebileceği bir "normal davranış" ancak böyle bir ilişki varsa oluşur.
 """
+import os
+
 import numpy as np
 import pandas as pd
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # hangi klasörden çalıştırılırsa çalışsın
 
 SEED = 42
 N_NORMAL, N_ANOMALY = 1500, 150

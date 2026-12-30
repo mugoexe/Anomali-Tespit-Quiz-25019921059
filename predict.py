@@ -60,8 +60,11 @@ class AnomalyDetector:
         return values
 
     def errors(self, rows):
-        x = self.scaler.transform(pd.DataFrame(rows, columns=self.features)).astype("float32")
-        return (x - self.model.predict(x, verbose=0)) ** 2
+        with np.errstate(over="ignore", invalid="ignore"):   # ör. 1e300 gibi uç değerler
+            x = self.scaler.transform(pd.DataFrame(rows, columns=self.features)).astype("float32")
+            sq = (x - self.model.predict(x, verbose=0)) ** 2
+        # Hesap taşarsa sonuç NaN olabilir; NaN > eşik yanlış çıkıp kayıt NORMAL sayılmasın.
+        return np.nan_to_num(sq, nan=np.inf, posinf=np.inf)
 
     def predict_many(self, records):
         """Her kayıt için sonuç döndürür; geçersiz satır diğerlerini durdurmaz."""
@@ -99,11 +102,14 @@ def main():
     try:
         if a.csv:
             df = pd.read_csv(a.csv)
+            if df.empty:
+                raise SensorInputError("CSV dosyasında kayıt yok")
             det = AnomalyDetector()
             missing = [f for f in det.features if f not in df.columns]
             if missing:
                 raise SensorInputError(f"CSV dosyasında eksik sütun: {', '.join(missing)}")
             res = pd.DataFrame(det.predict_many(df.to_dict("records")))
+            res["anomaly"] = res["anomaly"].astype("Int64")      # geçersiz satırlar boş kalır
             if "Record_ID" in df:
                 res.insert(0, "Record_ID", df.Record_ID)
             print(res.status.value_counts().to_string())
@@ -125,8 +131,12 @@ def main():
             print("Uyarı:", r["message"])
     except json.JSONDecodeError as e:
         sys.exit(f"HATA: JSON okunamadı ({e})")
-    except (SensorInputError, FileNotFoundError, pd.errors.ParserError, pd.errors.EmptyDataError) as e:
+    except SensorInputError as e:
         sys.exit(f"HATA: {e}")
+    except (pd.errors.ParserError, pd.errors.EmptyDataError, UnicodeDecodeError):
+        sys.exit("HATA: CSV okunamadı; dosya boş, bozuk veya UTF-8 değil")
+    except OSError as e:
+        sys.exit(f"HATA: Dosya açılamadı veya yazılamadı: {e.filename or e}")
 
 
 if __name__ == "__main__":

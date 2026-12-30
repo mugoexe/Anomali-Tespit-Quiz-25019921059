@@ -22,6 +22,10 @@ PDF'teki arşiv kayıtlarının bir kısmı görev gibi yazılmıştır (A-102, 
 | MSE, MAE ve Huber kayıpları farklı ölçekte, doğrudan karşılaştırılamaz | Bütün modeller için ortak hata olarak kayıt başına MSE kullanıldı |
 | En yüksek test F1'i Model C'de, en düşük doğrulama hatası Model A'da çıktı | Ödevin ölçütüne uyularak Model A seçildi; farkın rastlantısal olup olmadığını görmek için 10 tekrarlı `robustness.py` eklendi |
 | `predict.py` ilk halinde `config.json` dosyasını gereksiz yere iki kez okuyordu | Tek okumaya indirildi |
+| Zorlama testinde `predict.py` yalnızca başlık içeren CSV'de, bozuk dosyada ve yazılamayan çıktı yolunda çöktü | Kontrollü Türkçe hata mesajları eklendi |
+| Aşırı büyük girişlerde (ör. 1e300) hesap taşıyor; sonuç NaN olursa kayıt yanlışlıkla NORMAL sayılabilirdi | NaN sonuçlar sonsuz hata sayılıp ANOMALİ olarak işaretleniyor |
+| Betikler başka bir klasörden çalıştırılınca dosyaları bulamıyordu | Her betik kendi klasörüne göre çalışacak şekilde düzenlendi |
+| GitHub'a ilk yüklemede dosyalar iç içe bir klasörde kaldı, README ana sayfada görünmedi | Dosyalar ana dizine taşındı |
 
 ## Doğrulama yöntemleri
 
@@ -33,4 +37,5 @@ PDF'teki arşiv kayıtlarının bir kısmı görev gibi yazılmıştır (A-102, 
 - **Tekrarlanabilirlik:** `train.py` iki kez çalıştırıldı; süre dışındaki bütün sonuçlar aynı çıktı.
 - **Sistem testleri:** 9 testin 9'u geçti; model ayrı bir süreçte diskten yüklendi.
 - **Kör nokta taraması:** her sensör tek tek aralık dışına çıkarıldı (örneğin sıcaklık -10 ile 1000 arası); denenen aralık dışı değerlerin tamamı anomali olarak işaretlendi.
+- **Hatalı giriş taraması:** `predict.py` boş, bozuk ve eksik sütunlu CSV; hatalı JSON; liste, mantıksal ve sonsuz değer; çok büyük sayılar ile denendi.
 - **Temiz kurulum:** proje boş bir sanal ortamda `requirements.txt` ile kurulup baştan çalıştırıldı.
