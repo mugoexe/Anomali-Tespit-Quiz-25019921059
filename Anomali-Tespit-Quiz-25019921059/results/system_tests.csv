@@ -1,0 +1,10 @@
+﻿Test,Beklenen,Sonuc,Hata_Degeri,Mesaj,Gecti
+Normal çalışma değerleri,NORMAL,NORMAL,0.002137731062248349,,True
+Aşırı sıcaklık (120),ANOMALİ,ANOMALİ,18.686922073364258,,True
+Yüksek titreşim (6),ANOMALİ,ANOMALİ,12.472140312194824,,True
+Negatif motor devri (-1200),HATA,HATA,,"Motor_RPM: negatif olamaz, gelen -1200",True
+Eksik sensör bilgisi (Pressure yok),HATA,HATA,,Pressure: sensör bilgisi eksik,True
+Sayısal alana metin (Current='yüksek'),HATA,HATA,,"Current: sayısal değer bekleniyor, gelen 'yüksek'",True
+Tüm sensörler sıfır,ANOMALİ,ANOMALİ,1.5754742622375488,Tüm sensörler sıfır: makine kapalı veya sensör bağlantısı kopuk olabilir,True
+"Aynı sensör, farklı not/arşiv (2 makine)",Fark yok,Fark yok,0.002137731062248349,"M001 = 0.002138, M002 = 0.002138",True
+Kaydet/yükle eşleşmesi (450 kayıt),Eşleşti,Eşleşti,,"Sınıflar aynı: True, en büyük hata farkı: 3.73e-07",True

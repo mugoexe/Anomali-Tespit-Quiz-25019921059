@@ -1,0 +1,18 @@
+{
+  "model_file": "anomaly_model.keras",
+  "scaler_file": "scaler.joblib",
+  "model_name": "Model A",
+  "training_loss": "MSE",
+  "features": [
+    "Temperature",
+    "Vibration",
+    "Pressure",
+    "Motor_RPM",
+    "Current",
+    "Working_Hours"
+  ],
+  "threshold": 0.027260636910796165,
+  "threshold_percentile": 95,
+  "error_method": "record_mse_scaled",
+  "selection_metric": "validation_record_mse"
+}
